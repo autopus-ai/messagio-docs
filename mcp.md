@@ -2,6 +2,16 @@
 
 메시지오의 원격 MCP를 연결해 상담 신청 폼과 안내 메일 초안을 준비합니다. 아래 요청 예시는 MCP 호스트에서 각 도구의 **arguments**로 전달하는 JSON입니다. 이 절차에서는 실제 고객을 대상으로 발송하거나 자동화를 활성화하지 않습니다.
 
+## 로컬 MCP 설치
+
+Node.js 22.13 이상에서 [GitHub 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15) 중 아래 두 패키지와 SHA256SUMS를 같은 폴더에 저장하세요. 체크섬이 일치하는지 확인한 다음 두 패키지를 함께 설치합니다.
+
+```sh
+npm install --ignore-scripts ./messagio-sdk-0.1.0.tgz ./messagio-mcp-0.2.0.tgz
+```
+
+MCP 호스트에서 `node`를 실행하고 설치 위치의 `node_modules/@messagio/mcp/dist/stdio.js`를 절대 경로로 전달하세요. 기본 설정에서는 네트워크 호출과 발송을 허용하지 않습니다. [멤버 세션 및 환경 변수](https://github.com/autopus-ai/messagio-mcp/blob/main/docs/REFERENCE.md#configuration)를 참고하세요. 아래 OAuth 연결은 원격 서버를 사용하는 경우에 적용됩니다.
+
 ## OAuth 연결
 
 1. MCP 호스트에 원격 서버 주소 `https://api.messag.io/v2/mcp`를 등록합니다. 호스트는 [보호 리소스 메타데이터](https://api.messag.io/.well-known/oauth-protected-resource/v2/mcp)에서 인가 서버를 확인할 수 있습니다.
