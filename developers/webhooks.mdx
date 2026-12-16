@@ -1,0 +1,55 @@
+---
+group: "발송과 운영"
+label: "웹훅"
+title: "웹훅 연결과 서명 검증"
+intro: "메시지오에서 전달 결과를 받을 HTTPS 주소를 등록하고 수신한 이벤트의 서명을 검증하세요."
+terms: "webhook 웹훅 hmac 서명 비밀키 콜백 Msgmcp-Signature Msgmcp-Timestamp"
+order: 50
+updated: "2026-12-16"
+---
+
+## 엔드포인트 등록 {#endpoint}
+
+콘솔의 웹훅 메뉴에서 수신할 주소와 이벤트를 선택하세요. 엔드포인트의 서명 검증용 비밀 키는 API 키와 별개예요. 발급한 값을 접두사까지 포함해 서버의 MESSAGIO_WEBHOOK_SECRET에 저장하세요.
+
+```mermaid title="웹훅 수신 처리 흐름"
+flowchart TD
+  A[이벤트 수신] --> B{서명 유효 여부}
+  B -->|유효| C{처음 받은 이벤트}
+  B -->|검증 실패| D[처리 중단]
+  C -->|예| E[이벤트 저장 및 후속 처리]
+  C -->|아니요| F[중복 처리 생략]
+```
+
+[웹훅 관리](/console#webhooks)
+
+## 요청 원문 검증 {#signature}
+
+요청 본문을 JSON으로 변환하기 전에 원본 바이트와 헤더를 SDK로 검증하세요. SDK는 Msgmcp-Signature와 Msgmcp-Timestamp를 확인합니다.
+
+```typescript title="TypeScript · 서명 검증"
+import { verifyWebhookSignature } from "@messagio/sdk";
+
+export async function readEvent(request: Request) {
+  const payload = new Uint8Array(await request.arrayBuffer());
+  const valid = verifyWebhookSignature({
+    headers: request.headers,
+    payload,
+    secret: process.env.MESSAGIO_WEBHOOK_SECRET!,
+  });
+  if (!valid) throw new Error("Invalid webhook signature");
+  return JSON.parse(new TextDecoder().decode(payload));
+}
+```
+
+<Callout title="참고">
+
+JSON을 파싱한 뒤 다시 직렬화하면 공백과 키 순서가 달라져 올바른 서명도 검증에 실패할 수 있어요.
+
+</Callout>
+
+## 중복 이벤트 처리 {#retry}
+
+같은 이벤트를 여러 번 받아도 업무 처리가 한 번만 일어나도록 이벤트 ID를 저장하세요. 검증이 실패하면 처리하지 말고 비밀 키와 서버 시각을 확인하세요. SDK의 기본 허용 시간 차이는 300초예요.
+
+[웹훅 재시도 가이드](/blog/webhook-retries) · [Express 예제](https://github.com/autopus-ai/messagio-examples)

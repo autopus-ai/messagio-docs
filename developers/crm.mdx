@@ -1,0 +1,51 @@
+---
+group: "고객 데이터"
+label: "이벤트 수집"
+title: "고객 이벤트 수집"
+intro: "고객이 계정 생성이나 주문을 마치는 시점에 이벤트를 기록해 세그먼트와 자동화에서 활용하세요."
+terms: "CRM track identify batch ingest 이벤트 수집 프로필 등록 사용자 식별"
+order: 70
+updated: "2026-12-16"
+extras: { "integrations": "integration" }
+---
+
+## 수집 키 선택 {#keys}
+
+서버에서는 비밀 수집 키를, 브라우저와 앱에서는 공개용 수집 키를 쓰세요. 비밀 수집 키와 발송용 API 키는 서로 바꿔 쓸 수 없어요.
+
+[수집 키·설정](/console#crm-setup)
+
+## 주문 완료 이벤트 {#track}
+
+서버의 MSGMCP_EVENT_KEY 환경 변수에 비밀 수집 키를 지정하세요. 아래 예제는 주문 금액을 고객 이벤트 속성으로 저장합니다.
+
+```typescript title="track-order.ts"
+import { CrmIngestClient } from "@messagio/sdk";
+
+const crm = new CrmIngestClient({
+  baseURL: "https://api.messag.io",
+  secretKey: process.env.MSGMCP_EVENT_KEY!,
+});
+const result = await crm.track({
+  event: "order.completed",
+  user_id: "user-42",
+  properties: { total: 39000 },
+});
+console.log(result.event_id);
+```
+
+<Callout title="참고">
+
+이 예제는 실제 이벤트를 기록합니다. 운영 자동화가 연결되지 않은 테스트 워크스페이스에서 실행하세요.
+
+</Callout>
+
+## 수집 결과 확인 {#inspect}
+
+이벤트·프로필에서 고객과 이벤트 이름으로 결과를 확인하세요. 재전송할 때는 원래의 event_id, timestamp와 본문을 그대로 사용해야 중복 여부를 판별할 수 있어요.
+
+[이벤트·프로필](/console#crm-events) · [자동화 시작 조건](/developers/automation)
+
+## 데이터 연동 방식 {#integrations}
+
+수집 환경에 따라 적절한 SDK와 키를 선택하세요.

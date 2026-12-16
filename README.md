@@ -4,6 +4,8 @@
 
 **English** · Start with a [message preview](quickstart.md#english) that does not submit a send, inspect the [HTTP API reference](api.md) or prepare a [form and welcome email using MCP](mcp.md#english). The table below links to source repositories. Check each project's release notes and registry for availability before installing.
 
+[개발자 문서 읽기](https://messag.io/developers) · [MDX 원고](developers) · [문서 작성 및 수정 가이드](AUTHORING.md)
+
 ## 설치 파일 · Downloads
 
 [SDK 0.1.0 및 MCP 0.2.0 직접 다운로드](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15) · [공식 MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autopus-ai%2Fmessagio/versions/latest)

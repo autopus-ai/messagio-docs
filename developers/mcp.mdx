@@ -1,0 +1,52 @@
+---
+group: "AI 연동"
+label: "MCP 연결"
+title: "MCP 서버 연결"
+intro: "원격 MCP를 OAuth로 연결하거나 로컬 서버를 실행해 AI와 함께 폼과 이메일 초안을 준비하세요."
+terms: "OAuth MCP 토큰 인증 인가 CIMD DCR stdio 에이전트 crm_forms preview_email"
+order: 90
+updated: "2026-12-16"
+extras: { "remote": "permissions", "local": "tools", "features": "matrix" }
+---
+
+## 원격 서버 연결 {#remote}
+
+MCP 호스트에 원격 주소를 추가하고 워크스페이스와 요청 권한을 확인한 뒤 동의하세요.
+
+## 상담 신청 폼 초안 {#drafts}
+
+crm_forms 도구에 아래 인수를 전달하세요. 응답에서 draft 객체만 복사해 웹 폼의 ‘새 폼 만들기 → MCP 초안’에 붙여 넣으면 수정할 수 있어요.
+
+```json title="crm_forms"
+{
+  "action": "create_form_draft",
+  "template_id": "consult",
+  "form": { "name": "도입 상담 신청" }
+}
+```
+
+[초안 검토 순서](/blog/mcp-draft-review) · [에이전트 스킬](https://github.com/autopus-ai/messagio-skills)
+
+## 로컬 MCP 설치 {#local}
+
+Node.js 22.13 이상에서 SDK와 MCP 설치 파일을 함께 설치하세요. stdio 호스트 설정에서 경로를 실제 절대 경로로 바꾸고 인증 정보는 호스트의 비밀 설정에 넣으세요.
+
+```json title="로컬 호스트 설정 예시"
+{
+  "command": "node",
+  "args": ["/absolute/path/to/node_modules/@messagio/mcp/dist/stdio.js"],
+  "env": {
+    "MSGMCP_MCP_NETWORK_ENABLED": "true",
+    "MSGMCP_MCP_SEND_ENABLED": "false",
+    "MSGMCP_MCP_PUBLIC_BASE_URL": "https://api.messag.io",
+    "MSGMCP_MCP_P5_BASE_URL": "https://api.messag.io",
+    "MSGMCP_MCP_CUSTOMER_API_KEY": "<발급한 API key>"
+  }
+}
+```
+
+[SDK 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/latest) · [MCP 소스](https://github.com/autopus-ai/messagio-mcp) · [설치 안내](https://github.com/autopus-ai/messagio-mcp/blob/main/EDITOR-GUIDE.ko.md)
+
+## 기능별 지원 범위 {#features}
+
+로컬과 원격 도구의 차이를 확인하세요.
