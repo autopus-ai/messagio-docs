@@ -1,0 +1,57 @@
+---
+group: "시작하기"
+label: "SDK 설치"
+title: "SDK 설치와 예제"
+intro: "서버 SDK로 이메일을 요청하고, 브라우저와 모바일 SDK로 고객 행동을 수집하세요."
+terms: "SDK 설치 TypeScript Node.js go java Swift Kotlin Rust n8n flutter android python ruby php .net download"
+order: 30
+updated: "2026-12-16"
+extras: { "install": "downloads", "languages": "languages" }
+---
+
+## 설치 파일 받기 {#install}
+
+GitHub에서 사용할 패키지와 SHA256SUMS를 받은 뒤 파일의 체크섬을 확인하세요. 각 패키지 저장소에도 빌드와 연동 방법이 있어요.
+
+[SDK 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/latest) · [빌드 가이드](https://github.com/autopus-ai/messagio-docs/blob/main/quickstart.md)
+
+## TypeScript SDK {#typescript}
+
+Node.js 22.13 이상에서 터미널을 열고 설치 파일이 있는 폴더에서 실행하세요.
+
+```bash title="로컬 패키지 설치"
+npm install --ignore-scripts ./messagio-sdk-0.1.0.tgz
+```
+
+[Node.js 저장소](https://github.com/autopus-ai/messagio-node) · [TypeScript 이메일 예제](/developers/email#typescript)
+
+## Java SDK {#java}
+
+Java 21 이상에서 JAR를 클래스 경로에 추가하세요. publicOrigin과 p5Origin에는 https://api.messag.io를 지정하고 apiKey에는 서버의 환경 변수에서 읽은 키를 넣으세요.
+
+```java title="SendEmail.java"
+import dev.msgmcp.MsgmcpClient;
+import dev.msgmcp.sdk.generated.model.EmailSendRequest;
+
+var client = new MsgmcpClient(publicOrigin, p5Origin, apiKey);
+// A record: this fills from, html, subject and to, in that order.
+var request = new EmailSendRequest(
+    null, null, null, null, null, null,
+    "hello@mail.example.com", null,
+    "<p>주문해 주셔서 감사해요.</p>", null, null, null, null,
+    "주문이 접수되었어요", null, null, null, null,
+    "delivered@test.messag.io", null);
+var sent = client.api().emails().send(request, "order-123-email");
+// Keep sent.id(): delivery is checked later with get.
+client.api().emails().get(sent.id());
+```
+
+[Java 저장소](https://github.com/autopus-ai/messagio-java)
+
+## 다른 언어와 플랫폼 {#languages}
+
+Go는 모듈 경로로, iOS는 Swift Package Manager에서 GitHub 주소로 설치할 수 있어요.
+
+```bash title="Go"
+go get github.com/autopus-ai/messagio-go@v0.1.0
+```

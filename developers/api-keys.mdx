@@ -1,0 +1,42 @@
+---
+group: "시작하기"
+label: "API 키와 인증"
+title: "API 키와 인증"
+intro: "워크스페이스별로 키를 만들고, 발송 전에 접근할 수 있는 범위를 확인합니다."
+terms: "인증 발급 보안 권한 401 403 키 관리 authorization bearer"
+order: 20
+updated: "2026-12-16"
+---
+
+## 키 발급하기 {#issue}
+
+콘솔에서 사용할 워크스페이스를 확인하고 API 키 관리로 이동하세요. 서비스와 환경을 구분할 수 있는 이름을 입력하고 필요한 권한만 선택하세요.
+
+<Callout title="참고">
+
+키 원문은 발급할 때 한 번만 보여요. 서버 비밀 저장소에 보관하고 브라우저 코드, 프롬프트, 로그에 넣지 마세요.
+
+</Callout>
+
+[API key 발급하기](/console#api-keys)
+
+## 권한 선택하기 {#scopes}
+
+이메일을 보내는 서버에는 email:send, 결과만 조회하는 서버에는 email:read를 부여하세요. 웹훅 설정에는 webhook:write, 목록 조회에는 webhook:read가 필요해요.
+
+## 인증 확인하기 {#check}
+
+키를 서버의 MSGMCP_CUSTOMER_API_KEY 환경 변수에 연결한 뒤 요청하세요. 응답에서 워크스페이스와 부여된 권한을 확인하세요.
+
+```bash title="GET /v1/me"
+curl -sS https://api.messag.io/v1/me \
+  -H "Authorization: Bearer $MSGMCP_CUSTOMER_API_KEY"
+```
+
+[인증 실패 원인](/developers/errors#auth)
+
+## 키 교체하기 {#rotate}
+
+새 키로 인증 확인을 마친 뒤 서비스 설정을 바꾸고 이전 키를 폐기하세요. 키가 외부에 노출됐다면 즉시 폐기하고 해당 기간의 요청 로그를 점검하세요.
+
+[요청 로그](/console/developers/request-logs)

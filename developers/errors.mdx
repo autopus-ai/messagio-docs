@@ -1,0 +1,31 @@
+---
+group: "발송과 운영"
+label: "오류와 재시도"
+title: "오류와 재시도"
+intro: "응답이 없을 때와 요청이 거절됐을 때를 구분해 중복 발송을 예방하세요."
+terms: "오류 에러 HTTP 상태코드 실패 401 403 422 429 5xx 500 재시도 멱등성 idempotency timeout"
+order: 60
+updated: "2026-12-16"
+---
+
+## 인증 오류 {#auth}
+
+401이면 Authorization 헤더의 Bearer 형식과 키가 유효한지 확인하세요. 403이면 사용 중인 워크스페이스와 해당 작업에 필요한 권한을 대조하세요.
+
+[발급된 권한 확인](/developers/api-keys#check)
+
+## 요청 형식과 한도 {#request}
+
+422가 반환되면 오류 코드를 보고 요청 필드와 발송 조건을 수정하세요. 429이면 요청 빈도를 줄이고 Retry-After가 있을 때는 그 시간만큼 기다리세요.
+
+## 결과가 불확실한 요청 {#idempotency}
+
+응답이 끊기거나 서버 오류가 발생했다면 먼저 메시지 ID와 요청 로그를 확인하세요. 같은 요청을 재시도할 때는 본문과 Idempotency-Key를 모두 유지하세요.
+
+<Callout title="참고">
+
+SDK는 조회와 멱등 키로 보호되는 요청만 기본 두 번까지 자동으로 다시 시도해요. 로컬 MCP 서버는 재시도하지 않아요.
+
+</Callout>
+
+[요청 로그](/console/developers/request-logs) · [웹훅 재시도](/blog/webhook-retries)
