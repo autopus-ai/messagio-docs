@@ -8,9 +8,9 @@
 
 ## 설치 파일 · Downloads
 
-[SDK 0.1.0 및 MCP 0.2.0 직접 다운로드](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15) · [공식 MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autopus-ai%2Fmessagio/versions/latest)
+[Node.js·브라우저·React Native SDK 0.2.0 및 MCP 0.3.0 다운로드](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-22) · [공식 MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autopus-ai%2Fmessagio/versions/latest)
 
-Node.js, 브라우저, React Native, n8n, 로컬 MCP, Python, Ruby, Java는 위 GitHub 릴리스에서 설치 파일을 받으세요. SHA256SUMS를 함께 제공합니다. [로컬 MCP 설치](mcp.md#로컬-mcp-설치)를 참고하세요. 다른 언어의 소스는 아래의 저장소에 있습니다. 목록의 레지스트리 열은 대상 서비스이며, 개별 등록 상태는 각 레지스트리에서 확인하세요.
+Node.js, 브라우저, React Native, n8n, 로컬 MCP는 위 GitHub 릴리스에서 받으세요. [Python·Ruby·Java 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15)도 계속 내려받을 수 있습니다. SHA256SUMS를 함께 제공합니다. [로컬 MCP 설치](mcp.md#로컬-mcp-설치)를 참고하세요. 다른 언어의 소스는 아래의 저장소에 있습니다. 목록의 레지스트리 열은 대상 서비스이며, 개별 등록 상태는 각 레지스트리에서 확인하세요.
 
 - Go 모듈 · `go get github.com/autopus-ai/messagio-go@v0.1.0`
 - Swift Package Manager · `https://github.com/autopus-ai/messagio-ios`, version `0.1.0`
