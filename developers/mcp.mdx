@@ -5,7 +5,7 @@ title: "MCP 서버 연결"
 intro: "원격 MCP를 OAuth로 연결하거나 로컬 서버를 실행해 AI와 함께 폼과 이메일 초안을 준비하세요."
 terms: "OAuth MCP 토큰 인증 인가 CIMD DCR stdio 에이전트 crm_forms preview_email"
 order: 90
-updated: "2026-12-16"
+updated: "2026-12-22"
 extras: { "remote": "permissions", "local": "tools", "features": "matrix" }
 ---
 
@@ -30,6 +30,10 @@ crm_forms 도구에 아래 인수를 전달하세요. 응답에서 draft 객체�
 ## 로컬 MCP 설치 {#local}
 
 Node.js 22.13 이상에서 SDK와 MCP 설치 파일을 함께 설치하세요. stdio 호스트 설정에서 경로를 실제 절대 경로로 바꾸고 인증 정보는 호스트의 비밀 설정에 넣으세요.
+
+```bash title="설치 파일이 있는 폴더에서 실행"
+npm install --ignore-scripts ./messagio-sdk-0.2.0.tgz ./messagio-mcp-0.3.0.tgz
+```
 
 ```json title="로컬 호스트 설정 예시"
 {

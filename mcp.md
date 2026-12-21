@@ -4,13 +4,17 @@
 
 ## 로컬 MCP 설치
 
-Node.js 22.13 이상에서 [GitHub 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15) 중 아래 두 패키지와 SHA256SUMS를 같은 폴더에 저장하세요. 체크섬이 일치하는지 확인한 다음 두 패키지를 함께 설치합니다.
+Node.js 22.13 이상에서 [GitHub 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-22) 중 아래 두 패키지와 SHA256SUMS를 같은 폴더에 저장하세요. 체크섬이 일치하는지 확인한 다음 두 패키지를 함께 설치합니다.
 
 ```sh
-npm install --ignore-scripts ./messagio-sdk-0.1.0.tgz ./messagio-mcp-0.2.0.tgz
+npm install --ignore-scripts ./messagio-sdk-0.2.0.tgz ./messagio-mcp-0.3.0.tgz
 ```
 
 MCP 호스트에서 `node`를 실행하고 설치 위치의 `node_modules/@messagio/mcp/dist/stdio.js`를 절대 경로로 전달하세요. 기본 설정에서는 네트워크 호출과 발송을 허용하지 않습니다. [멤버 세션 및 환경 변수](https://github.com/autopus-ai/messagio-mcp/blob/main/docs/REFERENCE.md#configuration)를 참고하세요. 아래 OAuth 연결은 원격 서버를 사용하는 경우에 적용됩니다.
+
+## 고객 문의 확인
+
+담당자로 배정된 문의를 멤버 세션으로 확인하세요. `get_customer_inbox_metrics`는 집계를, `list_customer_inbox_tickets`와 `get_customer_inbox_ticket`은 목록과 상태를 보여 줍니다. `preview_customer_inbox_draft`는 답변을 저장하거나 보내지 않습니다. 원문 확인과 최종 발송은 콘솔에서 진행하세요.
 
 ## OAuth 연결
 
