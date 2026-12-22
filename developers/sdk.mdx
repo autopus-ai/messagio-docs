@@ -1,31 +1,52 @@
 ---
 group: "시작하기"
 label: "SDK 설치"
-title: "SDK 설치와 예제"
-intro: "서버 SDK로 이메일을 요청하고, 브라우저와 모바일 SDK로 고객 행동을 수집하세요."
+title: "SDK로 첫 이메일 보내기"
+intro: "Node.js 22.13 이상에서 테스트 메일을 요청하고 전달 결과를 조회하세요."
 terms: "SDK 설치 TypeScript Node.js go java Swift Kotlin Rust n8n flutter android python ruby php .net download"
 order: 30
 updated: "2026-12-22"
-extras: { "install": "downloads", "languages": "languages" }
+extras: { "first-result": "sdk-response", "install": "downloads", "languages": "languages" }
 ---
-
-## 설치 파일 받기 {#install}
-
-GitHub에서 사용할 패키지와 SHA256SUMS를 받은 뒤 파일의 체크섬을 확인하세요. 각 패키지 저장소에도 빌드와 연동 방법이 있어요.
-
-[SDK 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/latest) · [빌드 가이드](https://github.com/autopus-ai/messagio-docs/blob/main/quickstart.md)
-
-[Python·Ruby·Java 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15)
 
 ## TypeScript SDK {#typescript}
 
-Node.js 22.13 이상에서 터미널을 열고 설치 파일이 있는 폴더에서 실행하세요.
+[설치 파일과 SHA256SUMS](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-22)를 받아 체크섬을 확인한 뒤 같은 폴더에서 실행하세요.
 
 ```bash title="로컬 패키지 설치"
 npm install --ignore-scripts ./messagio-sdk-0.2.0.tgz
 ```
 
-[Node.js 저장소](https://github.com/autopus-ai/messagio-node) · [TypeScript 이메일 예제](/developers/email#typescript)
+## 테스트 주소로 요청하기 {#first-request}
+
+[발송 도메인](/console/email/domains)을 인증하고 보내는 주소를 바꾸세요. [서버용 API 키](/developers/api-keys)는 환경 변수에 넣으세요. 주문마다 다른 멱등 키를 사용하세요.
+
+```typescript title="send-email.ts"
+import { MsgmcpApiClient } from "@messagio/sdk";
+
+const api = new MsgmcpApiClient({
+  publicBaseURL: "https://api.messag.io",
+  p5BaseURL: "https://api.messag.io",
+  apiKey: process.env.MSGMCP_CUSTOMER_API_KEY!,
+});
+
+const sent = await api.emails.send(
+  {
+    from: "hello@mail.example.com",
+    to: "delivered@test.messag.io",
+    subject: "주문이 접수되었어요",
+    html: "<p>주문해 주셔서 감사해요.</p>",
+  },
+  { idempotencyKey: "order-123-email" },
+);
+await api.emails.get_(sent.id);
+```
+
+## 요청 결과 예시 {#first-result}
+
+메일 ID를 받으면 결과를 조회할 수 있어요. 인증에 실패하면 서버에 설정한 키를 확인하세요.
+
+[키 없이 요청 연습하기](/developers/playground) · [오류별 해결 방법](/developers/errors)
 
 ## Java SDK {#java}
 
@@ -57,3 +78,17 @@ Go는 모듈 경로로, iOS는 Swift Package Manager에서 GitHub 주소로 설�
 ```bash title="Go"
 go get github.com/autopus-ai/messagio-go@v0.1.0
 ```
+
+## 설치 파일 받기 {#install}
+
+GitHub에서 사용할 패키지와 SHA256SUMS를 받은 뒤 파일의 체크섬을 확인하세요. 각 패키지 저장소에도 빌드와 연동 방법이 있어요.
+
+[Node.js · 브라우저 · React Native · n8n](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-22) · [Python · Java · Ruby](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-15) · [빌드 가이드](https://github.com/autopus-ai/messagio-docs/blob/main/quickstart.md)
+
+## 고객 문의 연동 {#customer-inbox}
+
+Node.js와 브라우저 SDK 0.2.0부터 고객 문의를 연동할 수 있어요.
+
+- 웹사이트에 문의 버튼을 붙일 때는 `@messagio/sdk-browser/inbox`의 `mountInbox({ publicId })`를 사용해요. 공개 ID만 필요하며, 클릭하면 고객센터가 새 창에서 열려요. 방문 추적은 시작하지 않아요.
+- 문의를 관리할 때는 서버에서 소유자 또는 관리자 세션으로 `MsgmcpMemberClient.customerInbox`를 사용해요. 첨부파일을 확인하고 답변 초안을 저장할 수 있어요. 답변을 게시할 때는 검토한 버전과 본문, 명시적 승인이 필요해요.
+- `member.customerInbox.metrics()`로 최근 24시간 동안 접수된 문의의 미답변 건수와 평균 첫 답변 시간을 확인할 수 있어요.

@@ -29,11 +29,13 @@ crm_forms 도구에 아래 인수를 전달하세요. 응답에서 draft 객체�
 
 ## 로컬 MCP 설치 {#local}
 
-Node.js 22.13 이상에서 SDK와 MCP 설치 파일을 함께 설치하세요. stdio 호스트 설정에서 경로를 실제 절대 경로로 바꾸고 인증 정보는 호스트의 비밀 설정에 넣으세요.
+Node.js 22.13 이상에서 [SDK와 MCP 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/tag/sdk-2026-12-22)을 내려받아 같은 폴더에서 실행하세요.
 
-```bash title="설치 파일이 있는 폴더에서 실행"
+```bash title="로컬 패키지 설치"
 npm install --ignore-scripts ./messagio-sdk-0.2.0.tgz ./messagio-mcp-0.3.0.tgz
 ```
+
+stdio 호스트 설정에서 경로를 실제 절대 경로로 바꾸고 인증 정보는 호스트의 비밀 설정에 넣으세요.
 
 ```json title="로컬 호스트 설정 예시"
 {
@@ -49,8 +51,16 @@ npm install --ignore-scripts ./messagio-sdk-0.2.0.tgz ./messagio-mcp-0.3.0.tgz
 }
 ```
 
-[SDK 설치 파일](https://github.com/autopus-ai/messagio-docs/releases/latest) · [MCP 소스](https://github.com/autopus-ai/messagio-mcp) · [설치 안내](https://github.com/autopus-ai/messagio-mcp/blob/main/EDITOR-GUIDE.ko.md)
+[MCP 소스](https://github.com/autopus-ai/messagio-mcp) · [설치 안내](https://github.com/autopus-ai/messagio-mcp/blob/main/EDITOR-GUIDE.ko.md)
 
 ## 기능별 지원 범위 {#features}
 
 로컬과 원격 도구의 차이를 확인하세요.
+
+## 로컬 회원 도구 {#member-preview}
+
+로컬 MCP 0.3.0부터 회원 세션으로 다음 기능을 사용할 수 있어요. 원격 OAuth 연결에서는 지원하지 않아요.
+
+- 고객 문의는 내가 맡은 건의 상태와 첨부 여부를 확인하고 답변을 미리 볼 수 있어요. 고객이 작성한 본문과 첨부파일은 콘솔에서 확인하세요. 미리보기는 저장하거나 발송하지 않아요.
+- `get_customer_inbox_metrics`로 최근 24시간에 접수된 문의의 응답 현황을 확인할 수 있어요. AI 초안 승인 건수는 사람이 초안을 그대로 게시한 횟수예요.
+- CRM은 성장 요약, 이벤트 경로, 행동 보고서, 재구매 코호트와 세그먼트 규모 변화를 조회할 수 있어요.
